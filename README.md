@@ -30,3 +30,7 @@ O código pode sofrer alterações e refatorações conforme novos temas são ex
 ## Observações
 
 Algumas decisões de implementação foram tomadas com foco em aprendizado, e não necessariamente representam as melhores práticas para sistemas reais.
+
+## Limitações da versão
+
+O tratamento de erros será adicionado quando eu estudar exceções em Java.

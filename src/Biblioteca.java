@@ -8,15 +8,6 @@ public class Biblioteca {
     private int lastIdLivro = 0;
     private int lastIdUsuario = 0;
 
-    //Getters e Setters
-    private int getLastIdUsuario() {
-        return lastIdUsuario;
-    }
-
-    public int getLastIdLivro() {
-        return lastIdLivro;
-    }
-
     //Metodos
     public void novoLivro(Livro livro){
         listaDeLivros.add(livro);
@@ -53,28 +44,32 @@ public class Biblioteca {
             usuario.pegarLivro(livro);
         }
     }
-    public void devolverLivro(Usuario usuario, Livro livro){
-        if (!livro.isDisponivel()){
+    public void devolverLivro(int idUsuario, int idLivro){
+        // Encontra o livro e usuário nas respectivas listas, e gera uma variável tipo referência para livro e usuário
+        Livro livro = encontrarLivro(idLivro);
+        Usuario usuario = encontrarUsuario(idUsuario);
+
+        if (!livro.isDisponivel() && usuario.getLivrosEmprestados().contains(livro)){
             livro.setDisponivel(true);
             usuario.devolverLivro(livro);
         }
     }
     public void listarLivros(){
         for (int i = 0 ; i<listaDeLivros.size(); i++){
-            System.out.println("===================");
+            System.out.println("==================================");
             System.out.printf("Livro: %d \n", i + 1);
-            System.out.println("===================");
+            System.out.println("==================================");
             System.out.println(listaDeLivros.get(i).toString());
-            System.out.println("===================\n");
+            System.out.println("==================================\n");
         }
     }
     public void listarUsuarios(){
         for (int i = 0; i< listaDeUsuarios.size(); i++){
-            System.out.println("===================");
+            System.out.println("==================================");
             System.out.printf("Usuario %d \n", i + 1);
-            System.out.println("===================");
+            System.out.println("==================================");
             System.out.println(listaDeUsuarios.get(i).toString());
-            System.out.println("===================\n");
+            System.out.println("==================================\n");
         }
     }
 }

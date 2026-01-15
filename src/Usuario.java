@@ -17,6 +17,12 @@ public class Usuario {
     }
 
     //Getters e Setters
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
     public String getNome() {
         return nome;
     }
@@ -26,6 +32,9 @@ public class Usuario {
     public int getLimiteDeEmprestimos() {
         return limiteDeEmprestimos;
     }
+    public List<Livro> getLivrosEmprestados() {
+        return livrosEmprestados;
+    }
     public boolean isUsuarioPremium() {
         return usuarioPremium;
     }
@@ -33,12 +42,7 @@ public class Usuario {
         this.usuarioPremium = usuarioPremium;
         definirLimite();
     }
-    public int getIdUsuario() {
-        return idUsuario;
-    }
-    public void setIdUsuario(int idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+
 
     //Metodos
     @Override
@@ -70,7 +74,9 @@ public class Usuario {
     }
     public void mostrarLivrosEmprestados(){
         for (Livro livro : livrosEmprestados){
+            System.out.println("==================================");
             System.out.println(livro.toString());
+            System.out.println("==================================");
         }
     }
 }

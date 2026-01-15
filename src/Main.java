@@ -24,10 +24,21 @@ public class Main {
             library.novoUsuario(usuario);
         }
 
-        //Listando Usuários
+        /*Listando itens
         library.listarLivros();
         library.listarUsuarios();
+        */
 
+        //Testando Emprétimos de livros
+        library.emprestarLivro(1, 3);
+        library.emprestarLivro(1, 5);
+
+        usuarios[0].mostrarLivrosEmprestados();
+
+        library.devolverLivro(1, 5);
+
+        System.out.println("/////////////////////////////");
+        usuarios[0].mostrarLivrosEmprestados();
 
     }
 }
