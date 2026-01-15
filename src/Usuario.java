@@ -3,6 +3,7 @@ import java.util.List;
 
 public class Usuario {
     //Atributos
+    private int idUsuario;
     private String nome;
     private int limiteDeEmprestimos;
     private List<Livro> livrosEmprestados = new ArrayList<>();
@@ -32,25 +33,33 @@ public class Usuario {
         this.usuarioPremium = usuarioPremium;
         definirLimite();
     }
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
     //Metodos
     @Override
     public String toString() {
         return "Nome: " + this.nome + "\n" +
-                "Premium ativado: " + this.usuarioPremium + "\n";
+                "ID: " + this.idUsuario + "\n" +
+                "Premium ativado: " + this.usuarioPremium;
     }
 
     private void definirLimite() {
-        if (this.usuarioPremium){
+        if (usuarioPremium){
             this.limiteDeEmprestimos = 5;
         } else{
-            this.limiteDeEmprestimos = 3;
+            limiteDeEmprestimos = 3;
         }
     }
     public boolean verificarLimite(){
-        if(this.livrosEmprestados.size() < this.limiteDeEmprestimos){
-            return true;
+        if(livrosEmprestados.size() < limiteDeEmprestimos){
+            return true; // Significa tem limite disponível
         }else{
-            return false;
+            return false; // Sem limite disponível
         }
     }
     public void pegarLivro(Livro livro){
@@ -58,5 +67,10 @@ public class Usuario {
     }
     public void devolverLivro(Livro livro){
         this.livrosEmprestados.remove(livro);
+    }
+    public void mostrarLivrosEmprestados(){
+        for (Livro livro : livrosEmprestados){
+            System.out.println(livro.toString());
+        }
     }
 }

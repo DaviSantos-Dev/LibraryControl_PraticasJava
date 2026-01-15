@@ -5,16 +5,50 @@ public class Biblioteca {
     //Atributos
     private List<Livro> listaDeLivros = new ArrayList<>();
     private List<Usuario> listaDeUsuarios = new ArrayList<>();
+    private int lastIdLivro = 0;
+    private int lastIdUsuario = 0;
+
+    //Getters e Setters
+    private int getLastIdUsuario() {
+        return lastIdUsuario;
+    }
+
+    public int getLastIdLivro() {
+        return lastIdLivro;
+    }
 
     //Metodos
     public void novoLivro(Livro livro){
         listaDeLivros.add(livro);
+        livro.setIdLivro(++lastIdLivro);
     }
     public void novoUsuario(Usuario usuario){
         listaDeUsuarios.add(usuario);
+        usuario.setIdUsuario(++lastIdUsuario);
     }
-    public void emprestarLivro(Usuario usuario, Livro livro){
-        if (livro.isDisponivel() && usuario.verificarLimite()){ //Só empresta livro se estiver disponível e se Usuario ainda tiver limite disponivel
+    public Livro encontrarLivro(int idLivro){
+        for (Livro livro : listaDeLivros){
+            if (livro.getIdLivro() == idLivro){
+                return livro;
+            }
+        }
+        return null;
+    }
+    public Usuario encontrarUsuario(int idUsuario){
+        for (Usuario usuario : listaDeUsuarios){
+            if (usuario.getIdUsuario() == idUsuario){
+                return usuario;
+            }
+        }
+        return null;
+    }
+    public void emprestarLivro(int idUsuario, int idLivro){
+        // Encontra o livro e usuário nas respectivas listas, e gera uma variável tipo referência para livro e usuário
+        Livro livro = encontrarLivro(idLivro);
+        Usuario usuario = encontrarUsuario(idUsuario);
+
+        // Verifica se livro está disponível e se usuário tem limite
+        if (livro.isDisponivel() && usuario.verificarLimite()){
             livro.setDisponivel(false);
             usuario.pegarLivro(livro);
         }
@@ -26,17 +60,21 @@ public class Biblioteca {
         }
     }
     public void listarLivros(){
-        for (Livro livro : listaDeLivros){
+        for (int i = 0 ; i<listaDeLivros.size(); i++){
             System.out.println("===================");
-            System.out.println(livro.toString());
+            System.out.printf("Livro: %d \n", i + 1);
             System.out.println("===================");
+            System.out.println(listaDeLivros.get(i).toString());
+            System.out.println("===================\n");
         }
     }
     public void listarUsuarios(){
-        for (Usuario usuario : listaDeUsuarios){
+        for (int i = 0; i< listaDeUsuarios.size(); i++){
             System.out.println("===================");
-            System.out.println(usuario.toString());
+            System.out.printf("Usuario %d \n", i + 1);
             System.out.println("===================");
+            System.out.println(listaDeUsuarios.get(i).toString());
+            System.out.println("===================\n");
         }
     }
 }

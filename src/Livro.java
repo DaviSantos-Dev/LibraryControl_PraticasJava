@@ -1,5 +1,6 @@
 public class Livro {
     //Atributos
+    private int idLivro;
     private String titulo;
     private String autor;
     private boolean disponivel;
@@ -24,12 +25,19 @@ public class Livro {
     public void setDisponivel(boolean disponivel){
         this.disponivel = disponivel;
     }
+    public int getIdLivro() {
+        return idLivro;
+    }
+    public void setIdLivro(int idLivro) {
+        this.idLivro = idLivro;
+    }
 
     //toString sobreposto
     @Override
     public String toString(){
-        return "Titulo: " + this.titulo + "\n" +
-                "Autor: " + this.autor + "\n";
+        return "ID: " + this.idLivro + "\n" +
+                "Titulo: " + this.titulo + "\n" +
+                "Autor: " + this.autor;
     }
 
 }
